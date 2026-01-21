@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow-lg text-center">
+        <div class="card-header bg-info text-white">
+            <h3>Prediction Result</h3>
+        </div>
+        <div class="card-body">
+            {% if "not diabetic" in prediction_text.lower() %}
+                <div class="alert alert-success fs-5">
+                    ✅ <strong>{{ prediction_text }}</strong>
+                </div>
+            {% else %}
+                <div class="alert alert-danger fs-5">
+                    ⚠️ <strong>{{ prediction_text }}</strong>
+                </div>
+            {% endif %}
+            <a href="/" class="btn btn-outline-dark mt-3">🔄 Predict Again</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
